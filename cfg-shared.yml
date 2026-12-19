@@ -32,6 +32,7 @@ configs:
 - { name: "PAM_CONSUMER_ENDPOINT", alias: "PAM4_CONSUMER_ENDPOINT", type: "s", required: true, sample: "kfk1:9092,kfk2:9092,kfk3:9092", default: "kfk1:9092,kfk2:9092,kfk3:9092" }
 - { name: "PAM_PRODUCER_ENDPOINT", alias: "PAM4_PRODUCER_ENDPOINT", type: "s", required: true, sample: "kfk1:9092,kfk2:9092,kfk3:9092", default: "kfk1:9092,kfk2:9092,kfk3:9092" }
 - { name: "PAM_ALLOW_DOMAINS", alias: "PAM4_ALLOW_DOMAINS", type: "s", required: true, sample: "localhost:8080,localhost:8000", default: "*" }
+- { name: "PAM_SURVEY_FRONTEND_URL", alias: "PAM4_SURVEY_FRONTEND_URL", type: "s", required: false, sample: "https://stg-cms.pams.ai", default: "[REPLACE_PAM_SURVEY_FRONTEND_URL]" }
 - { name: "PAM_ALLOW_HEADERS", alias: "PAM4_ALLOW_HEADERS", type: "s", required: true, sample: "Authorization,Authorization-Guest,Origin", default: "Authorization,Authorization-Guest,Origin,DNT,X-Mx-ReqToken,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,csrf,Set-Cookie,x-secret,x-timestamp,x-device,ref,x-timestamp,x-zoneoffset,x-device-id,x-contact-id,language,currency" }
 - { name: "PAM_PERSISTER_ENDPOINT", alias: "PAM4_PERSISTER_ENDPOINT", type: "s", required: true, sample: maria-connect }
 - { name: "PAM_PERSISTER_PORT", alias: "PAM4_PERSISTER_PORT", type: "n", required: true, sample: 3306 }
