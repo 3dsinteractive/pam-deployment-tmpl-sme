@@ -250,6 +250,7 @@ configs:
 - { name: "PAM_AI_FALLBACK_AUTO_SAFETY_MIN_VERSION", type: "n", required: false, sample: 1, default: 1 }
 - { name: "PAM4_CHAT_EXPENSIVE_SEARCH_MAX_CONCURRENCY", type: "n", required: false, sample: 4, default: 4 }
 - { name: "PAM4_CHAT_EXPENSIVE_SEARCH_CLUSTER_MAX_CONCURRENCY", type: "n", required: false, sample: 6, default: 6 }
+- { name: "PAM4_CHAT_ENABLE_BULK_OPERATIONS", type: "b", required: false, sample: false, default: false }
 - { name: "PAM_CHAT_AI_ATTENTION_MODE", type: "s", required: false, sample: "off", default: "off" }
 - { name: "OPENROUTER_API_KEY", type: "s", required: false, sample: "", default: "", is_from_vault: true }
 - { name: "PAM_CHAT_AI_DECISION_MODEL", type: "s", required: false, sample: "typesafe/jev-1.14", default: "typesafe/jev-1.14" }
