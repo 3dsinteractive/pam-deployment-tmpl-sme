@@ -20,6 +20,23 @@ spec:
       labels:
         name: <name>
     spec:
+      securityContext:
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: recommendation-data
+        - name: git-secret
+          secret:
+            secretName: recommendation-git-secret
+            optional: true
+            defaultMode: 288 # 0440
+            items:
+              - key: bitbucket_key
+                path: bitbucket_key
+              - key: bitbucket_hosts
+                path: bitbucket_hosts
       terminationGracePeriodSeconds: 30
       imagePullSecrets:
       - name: dockerlogin
@@ -51,7 +68,17 @@ spec:
           periodSeconds: 30
           timeoutSeconds: 5
           failureThreshold: 3
-        env: [ {name: PAM4_ENV, value: <env>} <envs>]
+        volumeMounts:
+          - name: data
+            mountPath: /app/runtime
+          - name: git-secret
+            mountPath: /run/secrets/recommendation-git
+            readOnly: true
+        env: [
+          {name: PAM4_ENV, value: <env>},
+          {name: REPLY_FIX_PUSH, value: develop},
+          {name: REPLY_FIX_SECRET_DIR, value: /run/secrets/recommendation-git},
+          {name: REPLY_FIX_WORKSPACE, value: /app/runtime/reply-fixes} <envs>]
         ports:
         - name: http
           containerPort: 8112
