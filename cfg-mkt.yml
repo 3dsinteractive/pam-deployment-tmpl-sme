@@ -251,6 +251,11 @@ configs:
 - { name: "PAM4_CHAT_EXPENSIVE_SEARCH_MAX_CONCURRENCY", type: "n", required: false, sample: 4, default: 4 }
 - { name: "PAM4_CHAT_EXPENSIVE_SEARCH_CLUSTER_MAX_CONCURRENCY", type: "n", required: false, sample: 6, default: 6 }
 - { name: "PAM4_CHAT_ENABLE_BULK_OPERATIONS", type: "b", required: false, sample: false, default: false }
+- { name: "PAM4_CHAT_ENABLE_AGENT_PERFORMANCE", type: "b", required: false, sample: false, default: false }
+- { name: "PAM4_CHAT_REPORT_REFRESH_MINUTES", type: "n", required: false, sample: 5, default: 5 }
+- { name: "PAM4_CHAT_REPORT_RECONCILE_DAYS", type: "n", required: false, sample: 7, default: 7 }
+- { name: "PAM4_CHAT_REPORT_BACKFILL_DAYS", type: "n", required: false, sample: 90, default: 90 }
+- { name: "PAM4_CHAT_REPORT_RETENTION_DAYS", type: "n", required: false, sample: 365, default: 365 }
 - { name: "PAM_CHAT_AI_ATTENTION_MODE", type: "s", required: false, sample: "off", default: "off" }
 - { name: "OPENROUTER_API_KEY", type: "s", required: false, sample: "", default: "", is_from_vault: true }
 - { name: "PAM_CHAT_AI_DECISION_MODEL", type: "s", required: false, sample: "typesafe/jev-1.14", default: "typesafe/jev-1.14" }
